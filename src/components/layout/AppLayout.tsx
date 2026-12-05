@@ -7,29 +7,26 @@ import { AppSidebar } from '@/components/layout/AppSidebar';
 import { SidebarInset, SidebarProvider } from '@/components/ui/sidebar';
 
 import { Spinner } from '@/components/Spinner';
+import { DashboardSkeleton } from '@/pages/dashboard/components/DashboardSkeleton';
+
 import { Footer } from '../Footer';
 
 export function AppLayout() {
   const { user, profile, loading, signOut } = useAuth();
   const location = useLocation();
 
+  const isDashboard = location.pathname === '/dashboard';
+
   const { workspaces, loadingWorkspaces } = useDashboard(user?.id);
 
-  if (loading) {
-    return (
-      <div className="flex min-h-screen items-center justify-center">
-        <Spinner className="h-8 w-8" />
-      </div>
-    );
-  }
-
-  if (!user) {
+  if (!loading && !user) {
     const redirectTo = `${location.pathname}${location.search}${location.hash}`;
 
     return <Navigate to="/" replace state={{ from: redirectTo }} />;
   }
 
-  if (!profile) {
+  // Authentication/profile is not ready yet.
+  if (loading || !user || !profile) {
     return (
       <div className="flex min-h-screen items-center justify-center">
         <Spinner className="h-8 w-8" />
@@ -42,8 +39,8 @@ export function AppLayout() {
       <AppSidebar profile={profile} workspaces={workspaces} onSignOut={signOut} loadingWorkspaces={loadingWorkspaces} />
 
       <SidebarInset className="flex min-h-svh min-w-0 flex-col">
-        <main className="flex flex-1 flex-col">
-          <Outlet />
+        <main className="flex min-w-0 flex-1 flex-col">
+          {isDashboard && loadingWorkspaces ? <DashboardSkeleton /> : <Outlet />}
         </main>
 
         <Footer />

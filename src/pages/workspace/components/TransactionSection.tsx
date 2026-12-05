@@ -17,6 +17,7 @@ import type { Expense, ExpenseCreate, ExpenseFilters, ExpenseUpdate } from '@/ap
 import { formatDate } from '@/lib/utils';
 import { formatCurrency } from '@/lib/currency';
 import { useWorkspaceContext } from '@/contexts/WorkspaceContext';
+import { Skeleton } from '@/components/ui/skeleton';
 
 interface TransactionSectionProps {
   expenses: Expense[];
@@ -27,6 +28,7 @@ interface TransactionSectionProps {
   isFetching: boolean;
   hasMore: boolean;
   loadingMore: boolean;
+  loading: boolean;
 
   onFiltersChange: (filters: ExpenseFilters) => void;
   onLoadMore: () => void;
@@ -46,6 +48,7 @@ export function TransactionSection({
   isFetching,
   hasMore,
   loadingMore,
+  loading,
   onFiltersChange,
   onLoadMore,
   onAddExpense,
@@ -244,7 +247,26 @@ export function TransactionSection({
 
         {/* Transaction list */}
         <div className="border-border bg-card overflow-hidden rounded-lg border">
-          {expenses.length > 0 ? (
+          {loading && expenses.length === 0 ? (
+            <div className="divide-border divide-y">
+              {Array.from({ length: 5 }).map((_, index) => (
+                <div key={index} className="flex items-center justify-between gap-3 px-4 py-3">
+                  <div className="flex min-w-0 items-center gap-3">
+                    <Skeleton className="size-9 shrink-0 rounded-full" />
+                    <div className="min-w-0 flex-1 space-y-2">
+                      <Skeleton className="h-3.5 w-40 max-w-full" />
+                      <Skeleton className="h-3 w-28 max-w-full" />
+                    </div>
+                  </div>
+
+                  <div className="space-y-2">
+                    <Skeleton className="h-4 w-20" />
+                    <Skeleton className="ml-auto h-2.5 w-12" />
+                  </div>
+                </div>
+              ))}
+            </div>
+          ) : expenses.length > 0 ? (
             <div className="divide-border divide-y">
               {expenses.map((expense) => {
                 const payer = memberMap.get(expense.paid_by);

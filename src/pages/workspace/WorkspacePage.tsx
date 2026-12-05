@@ -15,7 +15,7 @@ import { SettlementHistorySection } from '../settlements/components/SettlementHi
 import { useDocumentMetadata } from '@/hooks/useDocumentMetadata';
 
 import { Button } from '@/components/ui/button';
-import { SpinnerGapIcon, WarningCircleIcon } from '@phosphor-icons/react';
+import { WarningCircleIcon } from '@phosphor-icons/react';
 
 import { WorkspaceHeader } from './components/WorkspaceHeader';
 import { TransactionSection } from './components/TransactionSection';
@@ -28,6 +28,7 @@ import { TabsContent } from '@/components/ui/tabs';
 import { WorkspaceTransactionTab } from './components/WorkspaceTransactionTab';
 import { WorkspaceSettlementsTab } from './components/WorkspaceSettlementsTab';
 import { WorkspaceProvider } from '@/contexts/WorkspaceContext';
+import { WorkspacePageSkeleton } from './components/WorkspacePageSkeleton';
 
 export function WorkspacePage() {
   // ROUTING & NAVIGATION
@@ -58,7 +59,8 @@ export function WorkspacePage() {
     expensesTotal,
     expensesFetching,
     members,
-    loading: workspaceLoading,
+    detailsLoading,
+    expensesLoading,
     error,
     clearError,
     hasMore,
@@ -78,6 +80,7 @@ export function WorkspacePage() {
     suggestedSettlements,
     totalWorkspaceCost,
     averageCostPerPerson,
+    loading: balanceLoading
   } = useBalance(workspaceId);
 
   const {
@@ -104,7 +107,7 @@ export function WorkspacePage() {
   } = useWorkspaceInvite({
     workspaceId,
     inviteCode,
-    enabled: !!user && !!authLoading && !!workspaceId && !!inviteCode && !isMember && !workspaceLoading,
+    enabled: !!user && !!authLoading && !!workspaceId && !!inviteCode && !isMember && !detailsLoading,
   });
 
   // SIDE EFFECTS
@@ -181,12 +184,8 @@ export function WorkspacePage() {
     handleWorkspaceTabChange('settlements');
   };
 
-  if (authLoading || joining || (workspaceLoading && !workspace)) {
-    return (
-      <div className="flex min-h-[70vh] items-center justify-center">
-        <SpinnerGapIcon size={28} className="text-muted-foreground animate-spin" />
-      </div>
-    );
+  if (authLoading || joining || (detailsLoading && !workspace)) {
+    return <WorkspacePageSkeleton />;
   }
 
   if ((error && !workspace) || !workspace) {
@@ -261,6 +260,7 @@ export function WorkspacePage() {
               averagePerPerson={averageCostPerPerson}
               memberCount={members.length}
               transactionCount={expenses.length}
+              loading={balanceLoading}
             />
 
             <WorkspaceTabNavigation value={activeTab} onValueChange={handleWorkspaceTabChange}>
@@ -268,6 +268,7 @@ export function WorkspacePage() {
                 <WorkspaceTransactionTab
                   balances={memberBalances}
                   currentUserId={user?.id}
+                  loading={balanceLoading}
                   transactions={
                     <TransactionSection
                       expenses={expenses}
@@ -275,6 +276,7 @@ export function WorkspacePage() {
                       currentUserId={user?.id}
                       filters={expenseFilters}
                       isFetching={expensesFetching}
+                      loading={expensesLoading}
                       hasMore={hasMore}
                       loadingMore={loadingMore}
                       onFiltersChange={handleExpenseFiltersChange}

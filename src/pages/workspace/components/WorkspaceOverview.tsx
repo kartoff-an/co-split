@@ -2,15 +2,22 @@ import { ArrowsLeftRightIcon, CurrencyCircleDollarIcon, UsersThreeIcon } from '@
 
 import { formatCurrency } from '@/lib/currency';
 import { useWorkspaceContext } from '@/contexts/WorkspaceContext';
+import { Skeleton } from '@/components/ui/skeleton';
 
 interface WorkspaceOverviewProps {
   totalSpent: number;
   averagePerPerson: number;
   memberCount: number;
   transactionCount: number;
+  loading: boolean;
 }
 
-export function WorkspaceOverview({ totalSpent, averagePerPerson, transactionCount }: WorkspaceOverviewProps) {
+export function WorkspaceOverview({
+  totalSpent,
+  averagePerPerson,
+  transactionCount,
+  loading
+}: WorkspaceOverviewProps) {
   const { currency } = useWorkspaceContext();
   const metrics = [
     {
@@ -40,7 +47,11 @@ export function WorkspaceOverview({ totalSpent, averagePerPerson, transactionCou
 
           <div className="min-w-0 space-y-0.5">
             <p className="text-muted-foreground text-xs">{label}</p>
-            <p className="text-foreground text-base font-semibold tabular-nums sm:text-lg">{value}</p>
+            {loading ? (
+              <Skeleton className='h-5 w-24' />
+            ) : (
+              <p className="text-foreground text-base font-semibold tabular-nums sm:text-lg">{value}</p>
+            )}
           </div>
         </div>
       ))}

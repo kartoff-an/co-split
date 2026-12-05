@@ -1,4 +1,5 @@
 import type { MemberBalance, WorkspaceMember } from '@/api/types';
+import { Skeleton } from '@/components/ui/skeleton';
 
 import { formatCurrency } from '@/lib/currency';
 
@@ -7,16 +8,29 @@ interface BalanceSummaryProps {
   members: WorkspaceMember[];
   currency: string;
   currentUserId?: string;
+  loading: boolean;
 }
 
-export function BalanceSummary({ balances, members, currency, currentUserId }: BalanceSummaryProps) {
+export function BalanceSummary({ balances, members, currency, currentUserId, loading }: BalanceSummaryProps) {
   return (
     <section className="space-y-4">
       <div className="space-y-1">
         <h3 className="text-sm font-semibold tracking-tight">Member balances</h3>
       </div>
 
-      {balances.length === 0 ? (
+      {loading ? (
+        <div className='flex flex-col gap-3'>
+          {Array.from({ length: 3 }).map((_, index) => (
+            <div key={index} className="flex items-center justify-between gap-3">
+              <div className='flex items-center gap-2'>
+                <Skeleton className='size-7 rounded-full' />
+                <Skeleton className='h-3 w-28' />
+              </div>
+              <Skeleton className='h-3 w-20' />
+            </div>
+          ))}
+        </div>
+      ) : balances.length === 0 ? (
         <p className="text-muted-foreground py-4 text-center text-xs">No balances available yet.</p>
       ) : (
         <div className="flex flex-col gap-3">
