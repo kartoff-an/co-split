@@ -12,9 +12,10 @@ import { WorkspaceActions } from './components/WorkspaceActions';
 import { Button } from '@/components/ui/button';
 import { Alert, AlertDescription } from '@/components/ui/alert';
 
-import { SpinnerGapIcon, WarningCircleIcon, CheckCircleIcon, XIcon } from '@phosphor-icons/react';
+import { WarningCircleIcon, CheckCircleIcon, XIcon } from '@phosphor-icons/react';
 
 import { SidebarTrigger } from '@/components/ui/sidebar';
+import { DashboardSkeleton } from './components/DashboardSkeleton';
 
 export function Dashboard() {
   const navigate = useNavigate();
@@ -50,11 +51,7 @@ export function Dashboard() {
   const handleOpenWorkspace = (id: string) => navigate(`/workspace/${id}`);
 
   if (authLoading || !profile) {
-    return (
-      <div className="bg-background flex min-h-screen items-center justify-center">
-        <SpinnerGapIcon size={26} className="text-primary animate-spin" />
-      </div>
-    );
+    return <DashboardSkeleton />;
   }
 
   return (

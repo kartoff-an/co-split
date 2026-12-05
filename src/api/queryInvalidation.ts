@@ -26,7 +26,10 @@ export const invalidateAfterSettlementCreated = async (
 ): Promise<void> => {
   await Promise.all([
     queryClient.invalidateQueries({ queryKey: queryKeys.settlements.workspace(workspaceId) }),
+    queryClient.invalidateQueries({ queryKey: queryKeys.balances.detail(workspaceId) }),
+    queryClient.invalidateQueries({ queryKey: queryKeys.balances.overview(workspaceId) }),
     queryClient.invalidateQueries({ queryKey: queryKeys.activity.workspace(workspaceId) }),
+    queryClient.invalidateQueries({ queryKey: queryKeys.workspaces.all }),
   ]);
 };
 

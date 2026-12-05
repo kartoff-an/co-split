@@ -1,21 +1,19 @@
 import { ArrowsLeftRightIcon, CurrencyCircleDollarIcon, UsersThreeIcon } from '@phosphor-icons/react';
 
 import { formatCurrency } from '@/lib/currency';
+import { useWorkspaceContext } from '@/contexts/WorkspaceContext';
+import { Skeleton } from '@/components/ui/skeleton';
 
 interface WorkspaceOverviewProps {
   totalSpent: number;
   averagePerPerson: number;
   memberCount: number;
-  currency: string;
   transactionCount: number;
+  loading: boolean;
 }
 
-export function WorkspaceOverview({
-  totalSpent,
-  averagePerPerson,
-  currency,
-  transactionCount,
-}: WorkspaceOverviewProps) {
+export function WorkspaceOverview({ totalSpent, averagePerPerson, transactionCount, loading }: WorkspaceOverviewProps) {
+  const { currency } = useWorkspaceContext();
   const metrics = [
     {
       label: 'Total spent',
@@ -44,7 +42,11 @@ export function WorkspaceOverview({
 
           <div className="min-w-0 space-y-0.5">
             <p className="text-muted-foreground text-xs">{label}</p>
-            <p className="text-foreground text-base font-semibold tabular-nums sm:text-lg">{value}</p>
+            {loading ? (
+              <Skeleton className="h-5 w-24" />
+            ) : (
+              <p className="text-foreground text-base font-semibold tabular-nums sm:text-lg">{value}</p>
+            )}
           </div>
         </div>
       ))}
