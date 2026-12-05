@@ -12,12 +12,7 @@ interface WorkspaceOverviewProps {
   loading: boolean;
 }
 
-export function WorkspaceOverview({
-  totalSpent,
-  averagePerPerson,
-  transactionCount,
-  loading
-}: WorkspaceOverviewProps) {
+export function WorkspaceOverview({ totalSpent, averagePerPerson, transactionCount, loading }: WorkspaceOverviewProps) {
   const { currency } = useWorkspaceContext();
   const metrics = [
     {
@@ -48,7 +43,7 @@ export function WorkspaceOverview({
           <div className="min-w-0 space-y-0.5">
             <p className="text-muted-foreground text-xs">{label}</p>
             {loading ? (
-              <Skeleton className='h-5 w-24' />
+              <Skeleton className="h-5 w-24" />
             ) : (
               <p className="text-foreground text-base font-semibold tabular-nums sm:text-lg">{value}</p>
             )}

@@ -20,7 +20,7 @@ function SkeletonRow() {
 
 export function WorkspacePageSkeleton() {
   return (
-    <div className="min-w-0 w-full">
+    <div className="w-full min-w-0">
       {/* Workspace header */}
       <header className="flex min-h-14 items-center justify-between gap-3 px-4 sm:px-6">
         <div className="flex min-w-0 items-center gap-3">
@@ -49,10 +49,7 @@ export function WorkspacePageSkeleton() {
 
             <div className="flex -space-x-2">
               {Array.from({ length: 4 }).map((_, index) => (
-                <Skeleton
-                  key={index}
-                  className="size-8 rounded-full border-2 border-background"
-                />
+                <Skeleton key={index} className="border-background size-8 rounded-full border-2" />
               ))}
             </div>
           </section>
@@ -80,7 +77,7 @@ export function WorkspacePageSkeleton() {
             </div>
 
             {/* Member balances */}
-            <div className="rounded-lg border p-4 space-y-4">
+            <div className="space-y-4 rounded-lg border p-4">
               <Skeleton className="h-4 w-32" />
               {Array.from({ length: 3 }).map((_, index) => (
                 <div key={index} className="flex items-center justify-between">

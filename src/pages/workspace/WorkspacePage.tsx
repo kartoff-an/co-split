@@ -80,7 +80,7 @@ export function WorkspacePage() {
     suggestedSettlements,
     totalWorkspaceCost,
     averageCostPerPerson,
-    loading: balanceLoading
+    loading: balanceLoading,
   } = useBalance(workspaceId);
 
   const {
@@ -263,8 +263,12 @@ export function WorkspacePage() {
               loading={balanceLoading}
             />
 
-            <WorkspaceTabNavigation value={activeTab} onValueChange={handleWorkspaceTabChange}>
-              <TabsContent value="transactions">
+            <WorkspaceTabNavigation
+              value={activeTab}
+              onValueChange={handleWorkspaceTabChange}
+              suggestedSettlementCount={suggestedSettlements.length}
+            >
+              <TabsContent value="transactions" className="mt-4">
                 <WorkspaceTransactionTab
                   balances={memberBalances}
                   currentUserId={user?.id}
@@ -289,11 +293,10 @@ export function WorkspacePage() {
                 />
               </TabsContent>
 
-              <TabsContent value="settlements">
+              <TabsContent value="settlements" className="mt-4">
                 <WorkspaceSettlementsTab
                   suggestedSettlements={suggestedSettlements}
                   pendingCount={pendingSettlementCount}
-                  onSettleUp={() => setIsSettleUpOpen(true)}
                   onViewPendingHistory={handleViewPendingHistory}
                   history={
                     <SettlementHistorySection
@@ -307,6 +310,7 @@ export function WorkspacePage() {
                       onFiltersChange={setSettlementFilters}
                       onConfirm={confirmSettlement}
                       onDelete={deleteSettlement}
+                      onSettleUp={() => setIsSettleUpOpen(true)}
                     />
                   }
                 />

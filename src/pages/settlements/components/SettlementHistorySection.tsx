@@ -26,6 +26,7 @@ interface SettlementHistorySectionProps {
   onFiltersChange: (filters: SettlementQueryParams) => void;
   onConfirm: (settlementId: number) => Promise<unknown>;
   onDelete: (settlementId: number) => Promise<void>;
+  onSettleUp: () => void;
 }
 
 export function SettlementHistorySection({
@@ -39,6 +40,7 @@ export function SettlementHistorySection({
   onFiltersChange,
   onConfirm,
   onDelete,
+  onSettleUp,
 }: SettlementHistorySectionProps) {
   const { members, currency } = useWorkspaceContext();
 
@@ -126,7 +128,7 @@ export function SettlementHistorySection({
   return (
     <section className="min-w-0 space-y-4">
       {/* Section header */}
-      <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+      <div className="flex flex-wrap items-center justify-between gap-3">
         <div className="space-y-1">
           <h2 className="text-base font-semibold tracking-tight">Settlement history</h2>
 
@@ -146,6 +148,10 @@ export function SettlementHistorySection({
             )}
           </div>
         </div>
+
+        <Button size="sm" className="h-9 gap-2" onClick={onSettleUp}>
+          Settle up
+        </Button>
       </div>
 
       {/* Search and advanced filters */}
