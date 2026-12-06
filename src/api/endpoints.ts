@@ -29,5 +29,8 @@ export const API_ENDPOINTS = {
 
   notifications: {
     base: '/notifications',
+    unreadCount: '/notifications/unread-count',
+    markRead: (notificationId: string) => `/notifications/${notificationId}/read`,
+    markAllRead: '/notifications/read-all',
   },
 } as const;

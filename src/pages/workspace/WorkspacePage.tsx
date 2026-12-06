@@ -222,6 +222,7 @@ export function WorkspacePage() {
     <WorkspaceProvider workspaceId={workspaceId} workspace={workspace} members={members}>
       <div className="bg-background min-h-full min-w-0 text-sm">
         <WorkspaceHeader
+          userId={user?.id ?? ''}
           isOwner={isOwner}
           onBack={() => navigate('/dashboard')}
           onInvite={() => setIsInviteOpen(true)}

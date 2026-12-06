@@ -61,7 +61,12 @@ export function Dashboard() {
           <SidebarTrigger />
         </div>
         <div className="ml-auto">
-          <WorkspaceActions loading={actionLoading} onCreate={handleCreateWorkspace} onJoin={handleJoinWorkspace} />
+          <WorkspaceActions
+            userId={user!.id}
+            loading={actionLoading}
+            onCreate={handleCreateWorkspace}
+            onJoin={handleJoinWorkspace}
+          />
         </div>
       </header>
 

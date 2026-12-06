@@ -351,6 +351,23 @@ export interface paths {
     patch?: never;
     trace?: never;
   };
+  '/api/v1/notifications/unread-count': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    /** Get the current user's unread notification count */
+    get: operations['get_unread_notification_count_api_v1_notifications_unread_count_get'];
+    put?: never;
+    post?: never;
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
   '/': {
     parameters: {
       query?: never;
@@ -422,6 +439,15 @@ export interface components {
       /** Message */
       message: string;
       data?: components['schemas']['NotificationResponse'] | null;
+      error?: components['schemas']['ApiError'] | null;
+    };
+    /** ApiResponse[NotificationUnreadCount] */
+    ApiResponse_NotificationUnreadCount_: {
+      /** Success */
+      success: boolean;
+      /** Message */
+      message: string;
+      data?: components['schemas']['NotificationUnreadCount'] | null;
       error?: components['schemas']['ApiError'] | null;
     };
     /** ApiResponse[PaginatedData[ExpenseResponse]] */
@@ -674,6 +700,11 @@ export interface components {
        * Format: date-time
        */
       created_at: string;
+    };
+    /** NotificationUnreadCount */
+    NotificationUnreadCount: {
+      /** Count */
+      count: number;
     };
     /** PaginatedData[ExpenseResponse] */
     PaginatedData_ExpenseResponse_: {
@@ -1773,6 +1804,26 @@ export interface operations {
         };
         content: {
           'application/json': components['schemas']['HTTPValidationError'];
+        };
+      };
+    };
+  };
+  get_unread_notification_count_api_v1_notifications_unread_count_get: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      /** @description Successful Response */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['ApiResponse_NotificationUnreadCount_'];
         };
       };
     };
