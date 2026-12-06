@@ -1,5 +1,5 @@
 param(
-    [string]$ApiUrl = "http://localhost:8000",
+    [string]$ApiUrl = "http://127.0.0.1:8000",
     [string]$Output = "src/api/generated/schema.d.ts"
 )
 
